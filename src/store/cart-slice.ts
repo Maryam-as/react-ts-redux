@@ -46,3 +46,6 @@ export const cartSlice = createSlice({
     },
   },
 });
+
+// Export generated action creators
+export const { addItemToCart, removeItemFromCart } = cartSlice.actions;
