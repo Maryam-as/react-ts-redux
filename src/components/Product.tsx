@@ -1,3 +1,7 @@
+import { useDispatch } from "react-redux";
+
+import { addItemToCart } from "../store/cart-slice.ts";
+
 type ProductProps = {
   id: string;
   image: string;
@@ -7,12 +11,17 @@ type ProductProps = {
 };
 
 export default function Product({
+  id,
   image,
   title,
   price,
   description,
 }: ProductProps) {
-  function handleAddToCart() {}
+  const dispatch = useDispatch();
+
+  function handleAddToCart() {
+    dispatch(addItemToCart({ id, title, price }));
+  }
 
   return (
     <article className="product">
