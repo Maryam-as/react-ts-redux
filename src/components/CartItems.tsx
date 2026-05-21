@@ -1,11 +1,25 @@
-import { useAppSelector } from "../store/hooks.ts";
+import {
+  addItemToCart,
+  removeItemFromCart,
+  type CartItem,
+} from "../store/cart-slice.ts";
+import { useAppDispatch, useAppSelector } from "../store/hooks.ts";
 
 export default function CartItems() {
   const cartItems = useAppSelector((state) => state.cart.items);
+  const dispatch = useAppDispatch();
 
   const formattedTotalPrice = cartItems.reduce((total, item) => {
     return total + item.price * item.quantity;
   }, 0);
+
+  function handleAddToCart(item: CartItem) {
+    dispatch(addItemToCart(item));
+  }
+
+  function handleRemoveFromCart(id: string) {
+    dispatch(removeItemFromCart(id));
+  }
 
   return (
     <div id="cart">
